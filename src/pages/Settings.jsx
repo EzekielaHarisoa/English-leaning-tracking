@@ -1,7 +1,9 @@
-import { Download } from 'lucide-react'
+import { Download, Upload } from 'lucide-react'
 import { useState } from 'react'
 import Button from '../components/Button.jsx'
 import Card from '../components/Card.jsx'
+import Modal from '../components/Modal.jsx'
+import PageHeader from '../components/PageHeader.jsx'
 import { createBackup, restoreBackup } from '../services/backupService.js'
 import { parseBackup, summarizeBackup } from '../utils/backup.js'
 import { toISODate } from '../utils/date.js'
@@ -28,7 +30,9 @@ function downloadJson(data, fileName) {
 }
 
 function Settings() {
+  const [isImportOpen, setIsImportOpen] = useState(false)
   const [pending, setPending] = useState(null)
+  const [importError, setImportError] = useState(null)
   const [isBusy, setIsBusy] = useState(false)
   const [feedback, setFeedback] = useState(null)
 
@@ -53,6 +57,18 @@ function Settings() {
     }
   }
 
+  function openImport() {
+    setPending(null)
+    setImportError(null)
+    setIsImportOpen(true)
+  }
+
+  function closeImport() {
+    setIsImportOpen(false)
+    setPending(null)
+    setImportError(null)
+  }
+
   async function handleFile(event) {
     const input = event.target
     const file = input.files?.[0]
@@ -62,32 +78,29 @@ function Settings() {
     if (!file) return
 
     setPending(null)
-    setFeedback(null)
+    setImportError(null)
 
     try {
       setPending({ fileName: file.name, backup: parseBackup(await file.text()) })
     } catch (parseError) {
-      setFeedback({ tone: 'error', message: parseError.message })
+      setImportError(parseError.message)
     }
   }
 
   async function handleImport() {
     const { backup } = pending
     setIsBusy(true)
-    setFeedback(null)
+    setImportError(null)
 
     try {
       await restoreBackup(backup)
-      setPending(null)
+      closeImport()
       setFeedback({
         tone: 'success',
         message: `Imported ${summarizeBackup(backup)}.`,
       })
-    } catch (importError) {
-      setFeedback({
-        tone: 'error',
-        message: `The import failed: ${importError.message}`,
-      })
+    } catch (restoreError) {
+      setImportError(restoreError.message)
     } finally {
       setIsBusy(false)
     }
@@ -95,19 +108,16 @@ function Settings() {
 
   return (
     <section className="space-y-6">
-      <header>
-        <h2 className="text-2xl font-semibold tracking-tight">Settings</h2>
-        <p className="mt-1 text-sm text-slate-500">
-          Everything is stored on this device only, so the JSON file is your
-          backup.
-        </p>
-      </header>
+      <PageHeader
+        title="Settings"
+        description="Everything is stored on this device only, so the JSON file is your backup."
+      />
 
       {feedback && (
         <p
           role={feedback.tone === 'error' ? 'alert' : 'status'}
-          className={`text-sm ${
-            feedback.tone === 'error' ? 'text-red-600' : 'text-emerald-700'
+          className={`text-sm font-medium ${
+            feedback.tone === 'error' ? 'text-bbc-red' : 'text-emerald-700'
           }`}
         >
           {feedback.message}
@@ -119,7 +129,7 @@ function Settings() {
           title="Export"
           description="One JSON file with every entry, review and weekly session."
         >
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-bbc-muted">
             Keep the file somewhere safe: it is the only copy that survives this
             browser.
           </p>
@@ -135,45 +145,84 @@ function Settings() {
           title="Import"
           description="Restores a JSON file exported from this app."
         >
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-bbc-muted">
             Importing replaces everything stored here. The file is fully checked
             before a single record is written.
           </p>
+          <div className="mt-4">
+            <Button variant="secondary" onClick={openImport}>
+              <Upload size={16} aria-hidden="true" />
+              Choose a backup file
+            </Button>
+          </div>
+        </Card>
+      </div>
 
-          <div className="mt-4 grid gap-3">
+      {isImportOpen && (
+        <Modal
+          title="Import backup"
+          description="Restores a JSON file exported from this app."
+          onClose={closeImport}
+        >
+          <div className="grid gap-3">
             {pending ? (
               <>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
-                  <p className="font-medium text-slate-900">{pending.fileName}</p>
-                  <p className="mt-0.5 text-slate-600">
+                <div className="border border-bbc-border border-l-4 border-l-bbc-black bg-bbc-grey px-3 py-2 text-sm">
+                  <p className="font-bold text-bbc-black">
+                    {pending.fileName}
+                  </p>
+                  <p className="mt-0.5 text-bbc-muted">
                     {summarizeBackup(pending.backup)}
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  <Button variant="danger" onClick={handleImport} disabled={isBusy}>
-                    {isBusy ? 'Importing…' : 'Replace my data'}
-                  </Button>
+
+                <p className="text-sm text-bbc-black">
+                  Replacing your data cannot be undone. Export a backup first if
+                  you want to keep the current records.
+                </p>
+
+                <div className="flex justify-end gap-2">
                   <Button
                     variant="secondary"
-                    onClick={() => setPending(null)}
+                    onClick={closeImport}
                     disabled={isBusy}
                   >
                     Cancel
                   </Button>
+                  <Button
+                    variant="danger"
+                    onClick={handleImport}
+                    disabled={isBusy}
+                  >
+                    {isBusy ? 'Importing…' : 'Replace my data'}
+                  </Button>
                 </div>
               </>
             ) : (
-              <input
-                type="file"
-                accept="application/json,.json"
-                onChange={handleFile}
-                aria-label="Backup file to import"
-                className="block w-full text-sm text-slate-600 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-slate-900 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-slate-800"
-              />
+              <>
+                <input
+                  type="file"
+                  accept="application/json,.json"
+                  onChange={handleFile}
+                  aria-label="Backup file to import"
+                  className="block w-full text-sm text-bbc-muted file:mr-3 file:cursor-pointer file:border-0 file:bg-bbc-black file:px-4 file:py-2 file:text-sm file:font-bold file:text-white hover:file:bg-bbc-red"
+                />
+                {!importError && (
+                  <p className="text-sm text-bbc-muted">
+                    Nothing is written until you confirm on the next screen.
+                  </p>
+                )}
+              </>
+            )}
+
+            {importError && (
+              <p role="alert" className="text-sm font-medium text-bbc-red">
+                {importError}
+              </p>
             )}
           </div>
-        </Card>
-      </div>
+        </Modal>
+      )}
     </section>
   )
 }

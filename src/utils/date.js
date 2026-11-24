@@ -43,6 +43,11 @@ export function formatWeekRange(weekStart, weekEnd) {
   return `${formatShortDay(parseISODate(weekStart))} – ${formatShortDay(parseISODate(weekEnd))}`
 }
 
+/** "Mon 23 Nov" from a stored `YYYY-MM-DD` date. */
+export function formatDayLabel(value) {
+  return formatShortDay(parseISODate(value))
+}
+
 /** "24 Nov 2026", for a stored ISO timestamp. */
 export function formatStoredDate(value) {
   return new Date(value).toLocaleDateString('en-GB', {

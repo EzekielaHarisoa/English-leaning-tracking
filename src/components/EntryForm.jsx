@@ -92,7 +92,7 @@ function EntryForm({ initialEntry = null, onSubmit, onCancel }) {
         onChange={handleChange('term')}
         error={errors.term}
         required
-        autoFocus
+        data-autofocus
       />
 
       <Field
@@ -133,12 +133,12 @@ function EntryForm({ initialEntry = null, onSubmit, onCancel }) {
             onChange={handleChange('baseVerb')}
           />
 
-          <label className="flex items-center gap-2 text-sm text-slate-700">
+          <label className="flex items-center gap-2 text-sm font-medium text-bbc-black">
             <input
               type="checkbox"
               checked={draft.separable}
               onChange={handleChange('separable')}
-              className="size-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900/20"
+              className="size-4 border-bbc-border accent-bbc-red"
             />
             Separable phrasal verb
           </label>
@@ -181,7 +181,7 @@ function EntryForm({ initialEntry = null, onSubmit, onCancel }) {
       />
 
       {submitError && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm font-medium text-bbc-red">
           {submitError}
         </p>
       )}

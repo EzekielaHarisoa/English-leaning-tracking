@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import Button from '../components/Button.jsx'
 import Card from '../components/Card.jsx'
 import EmptyState from '../components/EmptyState.jsx'
+import PageHeader from '../components/PageHeader.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
 import { useEntries } from '../hooks/useEntries.js'
 import {
@@ -11,20 +12,11 @@ import {
   MASTERY_STATUSES,
   MASTERY_STATUS_ORDER,
 } from '../utils/constants.js'
+import { countBy } from '../utils/counts.js'
 import { formatStoredDate } from '../utils/date.js'
 import { ENTRY_TYPE_LABELS } from '../utils/labels.js'
 
 const LATEST_COUNT = 5
-
-function countBy(entries, field) {
-  const counts = {}
-
-  for (const entry of entries) {
-    counts[entry[field]] = (counts[entry[field]] ?? 0) + 1
-  }
-
-  return counts
-}
 
 function Dashboard() {
   const navigate = useNavigate()
@@ -38,19 +30,19 @@ function Dashboard() {
 
   return (
     <section className="space-y-6">
-      <header>
-        <h2 className="text-2xl font-semibold tracking-tight">Dashboard</h2>
-        <p className="mt-1 text-sm text-slate-500">
-          {entries.length === 0
+      <PageHeader
+        title="Dashboard"
+        description={
+          entries.length === 0
             ? 'Start by adding the words and structures you want to remember.'
-            : `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'} in your library, ${masteredCount} mastered.`}
-        </p>
-      </header>
+            : `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'} in your library, ${masteredCount} mastered.`
+        }
+      />
 
-      {isLoading && <p className="text-sm text-slate-500">Loading…</p>}
+      {isLoading && <p className="text-sm text-bbc-muted">Loading…</p>}
 
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm font-medium text-bbc-red">
           Your library could not be loaded: {error.message}
         </p>
       )}
@@ -76,8 +68,10 @@ function Dashboard() {
                     key={type}
                     className="flex items-center justify-between text-sm"
                   >
-                    <span className="text-slate-600">{ENTRY_TYPE_LABELS[type]}</span>
-                    <span className="font-semibold text-slate-900">
+                    <span className="font-medium text-bbc-black">
+                      {ENTRY_TYPE_LABELS[type]}
+                    </span>
+                    <span className="font-extrabold text-bbc-black">
                       {byType[type] ?? 0}
                     </span>
                   </li>
@@ -93,7 +87,7 @@ function Dashboard() {
                     className="flex items-center justify-between text-sm"
                   >
                     <StatusBadge status={status} />
-                    <span className="font-semibold text-slate-900">
+                    <span className="font-extrabold text-bbc-black">
                       {byStatus[status] ?? 0}
                     </span>
                   </li>
@@ -115,20 +109,20 @@ function Dashboard() {
               </Button>
             }
           >
-            <ul className="divide-y divide-slate-100">
+                            <ul className="divide-y divide-bbc-border">
               {latest.map((entry) => (
                 <li
                   key={entry.id}
                   className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 first:pt-0 last:pb-0"
                 >
-                  <span className="min-w-0 flex-1 truncate text-sm font-medium text-slate-900">
+                  <span className="min-w-0 flex-1 truncate text-sm font-bold text-bbc-black">
                     {entry.term}
                   </span>
-                  <span className="text-xs text-slate-500">
+                  <span className="text-[10px] font-bold tracking-wide text-bbc-red uppercase">
                     {ENTRY_TYPE_LABELS[entry.type] ?? entry.type}
                   </span>
                   <StatusBadge status={entry.status} />
-                  <span className="text-xs text-slate-400">
+                  <span className="text-xs text-bbc-muted">
                     {formatStoredDate(entry.createdAt)}
                   </span>
                 </li>

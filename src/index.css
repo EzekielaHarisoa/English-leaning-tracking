@@ -1,7 +1,16 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* News-broadcast grotesque: no webfont, so the app stays fully offline. */
+  --font-sans:
+    'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', system-ui, sans-serif;
+
+  --color-bbc-black: #141414;
+  --color-bbc-red: #bb1919;
+  --color-bbc-red-dark: #9d1414;
+  --color-bbc-grey: #f4f4f4;
+  --color-bbc-border: #e4e4e4;
+  --color-bbc-muted: #5f5f5f;
 }
 
 @layer base {
@@ -12,9 +21,20 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--color-slate-50);
-    color: var(--color-slate-900);
+    background-color: #ffffff;
+    color: var(--color-bbc-black);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background-color: var(--color-bbc-red);
+    color: #ffffff;
   }
 }

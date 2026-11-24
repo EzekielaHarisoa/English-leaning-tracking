@@ -1,9 +1,9 @@
 const BASE_CONTROL =
-  'mt-1 block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:outline-none'
+  'mt-1 block w-full border bg-white px-3 py-2 text-sm text-bbc-black placeholder:text-slate-400 focus:ring-2 focus:outline-none'
 
 const CONTROL_STATES = {
-  normal: 'border-slate-300 focus:border-slate-400 focus:ring-slate-900/10',
-  invalid: 'border-red-400 focus:border-red-500 focus:ring-red-500/20',
+  normal: 'border-bbc-border focus:border-bbc-black focus:ring-bbc-red/20',
+  invalid: 'border-bbc-red focus:border-bbc-red focus:ring-bbc-red/30',
 }
 
 /**
@@ -31,10 +31,13 @@ function Field({
 
   return (
     <div className={className}>
-      <label htmlFor={controlId} className="block text-sm font-medium text-slate-700">
+      <label
+        htmlFor={controlId}
+        className="block text-[10px] font-bold tracking-wide text-bbc-muted uppercase"
+      >
         {label}
         {required && (
-          <span className="ml-1 text-red-600" aria-hidden="true">
+          <span className="ml-1 text-bbc-red" aria-hidden="true">
             *
           </span>
         )}
@@ -51,12 +54,12 @@ function Field({
       />
 
       {error ? (
-        <p id={errorId} className="mt-1 text-xs text-red-600">
+        <p id={errorId} className="mt-1 text-xs font-medium text-bbc-red">
           {error}
         </p>
       ) : (
         hint && (
-          <p id={hintId} className="mt-1 text-xs text-slate-500">
+          <p id={hintId} className="mt-1 text-xs text-bbc-muted">
             {hint}
           </p>
         )

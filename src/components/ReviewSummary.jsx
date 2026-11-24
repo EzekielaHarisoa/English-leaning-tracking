@@ -3,16 +3,8 @@ import {
   REVIEW_OUTCOMES,
   REVIEW_OUTCOME_VALUES,
 } from '../utils/constants.js'
+import Stat from './Stat.jsx'
 import StatusBadge from './StatusBadge.jsx'
-
-function Stat({ label, value }) {
-  return (
-    <div className="rounded-lg border border-slate-200 px-3 py-2">
-      <dt className="text-xs text-slate-500">{label}</dt>
-      <dd className="mt-0.5 text-lg font-semibold text-slate-900">{value}</dd>
-    </div>
-  )
-}
 
 /** Results of the session: answer accuracy, then every status that moved. */
 function ReviewSummary({ reviews, entries }) {
@@ -65,7 +57,7 @@ function ReviewSummary({ reviews, entries }) {
       </dl>
 
       <div>
-        <h4 className="text-sm font-semibold text-slate-900">Mastery changes</h4>
+        <h4 className="text-sm font-extrabold text-bbc-black">Mastery changes</h4>
 
         {transitions.length === 0 ? (
           <p className="mt-1 text-sm text-slate-500">
@@ -76,9 +68,9 @@ function ReviewSummary({ reviews, entries }) {
             {transitions.map(({ entryId, before, after }) => (
               <li
                 key={entryId}
-                className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                className="flex flex-wrap items-center gap-2 border border-bbc-border px-3 py-2 text-sm"
               >
-                <span className="font-medium text-slate-900">
+                <span className="font-bold text-bbc-black">
                   {entryById.get(entryId)?.term ?? 'Deleted entry'}
                 </span>
                 <StatusBadge status={before} />

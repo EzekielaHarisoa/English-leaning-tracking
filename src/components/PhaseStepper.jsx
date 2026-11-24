@@ -3,23 +3,23 @@ import { REVIEW_PHASES } from '../utils/reviewPhases.js'
 
 const TONES = {
   current: {
-    wrapper: 'border-slate-900 bg-slate-900 text-white',
-    badge: 'bg-white/15',
+    wrapper: 'border-bbc-black bg-bbc-black text-white',
+    badge: 'bg-white/20',
   },
   done: {
-    wrapper: 'border-emerald-200 bg-emerald-50 text-emerald-700',
-    badge: 'bg-emerald-100',
+    wrapper: 'border-bbc-border bg-bbc-grey text-bbc-black',
+    badge: 'bg-white',
   },
   upcoming: {
-    wrapper: 'border-slate-200 bg-white text-slate-500',
-    badge: 'bg-slate-100',
+    wrapper: 'border-bbc-border bg-white text-bbc-muted',
+    badge: 'bg-bbc-grey',
   },
 }
 
 /** Six phases, current one highlighted, earlier ones marked as done. */
 function PhaseStepper({ currentPhase }) {
   return (
-    <ol className="flex gap-2 overflow-x-auto pb-1" aria-label="Review phases">
+    <ol className="flex gap-1 overflow-x-auto pb-1" aria-label="Review phases">
       {REVIEW_PHASES.map((phase) => {
         const isDone = phase.id < currentPhase
         const isCurrent = phase.id === currentPhase
@@ -29,10 +29,10 @@ function PhaseStepper({ currentPhase }) {
           <li key={phase.id} className="min-w-28 flex-1">
             <div
               aria-current={isCurrent ? 'step' : undefined}
-              className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium ${tone.wrapper}`}
+              className={`flex items-center gap-2 border px-2 py-2 text-[10px] font-bold tracking-wide uppercase ${tone.wrapper}`}
             >
               <span
-                className={`flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] ${tone.badge}`}
+                className={`flex size-5 shrink-0 items-center justify-center text-[10px] ${tone.badge}`}
               >
                 {isDone ? <Check size={12} aria-hidden="true" /> : phase.id}
               </span>

@@ -8,27 +8,28 @@ function EntryCard({ entry, onEdit, onDelete }) {
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false)
 
   return (
-    <li className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+    <li className="border border-bbc-border border-l-4 border-l-bbc-black bg-white p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-sm font-semibold break-words text-slate-900">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <h3 className="text-base leading-tight font-extrabold break-words text-bbc-black">
               {entry.term}
             </h3>
-            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
-              {ENTRY_TYPE_LABELS[entry.type] ?? entry.type}
-            </span>
             <StatusBadge status={entry.status} />
           </div>
 
-          <p className="mt-1 text-sm text-slate-600">{entry.meaning}</p>
+          <p className="mt-1 text-[10px] font-bold tracking-wide text-bbc-red uppercase">
+            {ENTRY_TYPE_LABELS[entry.type] ?? entry.type}
+          </p>
+
+          <p className="mt-1.5 text-sm text-slate-700">{entry.meaning}</p>
 
           {entry.translation && (
-            <p className="mt-0.5 text-sm text-slate-500">{entry.translation}</p>
+            <p className="mt-0.5 text-sm text-bbc-muted">{entry.translation}</p>
           )}
 
           {entry.example && (
-            <p className="mt-2 border-l-2 border-slate-200 pl-3 text-sm text-slate-600 italic">
+            <p className="mt-2 border-l-2 border-bbc-red pl-3 text-sm text-slate-700 italic">
               {entry.example}
             </p>
           )}
@@ -37,7 +38,7 @@ function EntryCard({ entry, onEdit, onDelete }) {
         <div className="flex shrink-0 items-center gap-1">
           {isConfirmingDelete ? (
             <>
-              <span className="text-xs text-slate-500">Delete?</span>
+              <span className="text-xs font-bold text-bbc-black">Delete?</span>
               <Button
                 variant="danger"
                 size="sm"

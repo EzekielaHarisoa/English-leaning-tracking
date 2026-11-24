@@ -13,9 +13,9 @@ import Button from './Button.jsx'
 import Field from './Field.jsx'
 
 const RESULT_STYLES = {
-  [REVIEW_OUTCOMES.CORRECT]: 'border-emerald-200 bg-emerald-50 text-emerald-900',
-  [REVIEW_OUTCOMES.PARTIAL]: 'border-amber-200 bg-amber-50 text-amber-900',
-  [REVIEW_OUTCOMES.INCORRECT]: 'border-red-200 bg-red-50 text-red-900',
+  [REVIEW_OUTCOMES.CORRECT]: 'border-emerald-600 bg-emerald-50 text-emerald-900',
+  [REVIEW_OUTCOMES.PARTIAL]: 'border-amber-500 bg-amber-50 text-amber-900',
+  [REVIEW_OUTCOMES.INCORRECT]: 'border-bbc-red bg-red-50 text-red-900',
 }
 
 const RESULT_LABELS = {
@@ -63,9 +63,9 @@ function ReviewQuestion({ entry, mode, pool, onSubmit }) {
   function choiceClasses(option) {
     if (outcome === null) return ''
     if (option === entry.term) {
-      return 'border-emerald-400 bg-emerald-50 text-emerald-900'
+      return 'border-emerald-600 bg-emerald-50 text-emerald-900'
     }
-    if (option === selected) return 'border-red-400 bg-red-50 text-red-900'
+    if (option === selected) return 'border-bbc-red bg-red-50 text-red-900'
     return ''
   }
 
@@ -124,10 +124,10 @@ function ReviewQuestion({ entry, mode, pool, onSubmit }) {
   return (
     <div className="grid gap-4">
       <div>
-        <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">
+        <p className="text-[10px] font-bold tracking-wide text-bbc-red uppercase">
           {isFree ? 'Use it in context' : 'Which term is this?'}
         </p>
-        <p className="mt-1 text-base text-slate-900">{prompt}</p>
+        <p className="mt-1 text-base font-bold text-bbc-black">{prompt}</p>
       </div>
 
       {isChoice && (
@@ -185,7 +185,7 @@ function ReviewQuestion({ entry, mode, pool, onSubmit }) {
       )}
 
       {saveError && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm font-medium text-bbc-red">
           Your answer could not be saved: {saveError}
         </p>
       )}
@@ -193,7 +193,7 @@ function ReviewQuestion({ entry, mode, pool, onSubmit }) {
       {outcome && (
         <div
           role="status"
-          className={`rounded-lg border px-3 py-2 text-sm ${RESULT_STYLES[outcome]}`}
+          className={`border-l-4 px-3 py-2 text-sm ${RESULT_STYLES[outcome]}`}
         >
           <p className="font-medium">{RESULT_LABELS[outcome]}</p>
           <p className="mt-0.5">

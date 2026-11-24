@@ -1,11 +1,12 @@
 import { BookOpen, Plus, SearchX } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import Button from '../components/Button.jsx'
-import Card from '../components/Card.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import EntryCard from '../components/EntryCard.jsx'
 import EntryForm from '../components/EntryForm.jsx'
 import Field from '../components/Field.jsx'
+import Modal from '../components/Modal.jsx'
+import PageHeader from '../components/PageHeader.jsx'
 import { useEntries } from '../hooks/useEntries.js'
 import {
   createEntry,
@@ -85,26 +86,22 @@ function Library() {
 
   return (
     <section className="space-y-6">
-      <header className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight">Library</h2>
-          <p className="mt-1 text-sm text-slate-500">
-            Everything you have recorded, newest first.
-          </p>
-        </div>
-
-        {!isFormOpen && (
+      <PageHeader
+        title="Library"
+        description="Everything you have recorded, newest first."
+        action={
           <Button onClick={openCreate}>
             <Plus size={16} aria-hidden="true" />
             Add entry
           </Button>
-        )}
-      </header>
+        }
+      />
 
       {isFormOpen && (
-        <Card
+        <Modal
           title={editingEntry ? 'Edit entry' : 'New entry'}
           description="Only the word and its meaning are required."
+          onClose={closeForm}
         >
           <EntryForm
             key={editingEntry?.id ?? 'new'}
@@ -112,7 +109,7 @@ function Library() {
             onSubmit={handleSubmit}
             onCancel={closeForm}
           />
-        </Card>
+        </Modal>
       )}
 
       <div className="grid gap-3 sm:grid-cols-3">
@@ -156,20 +153,20 @@ function Library() {
       </div>
 
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm font-medium text-bbc-red">
           Your entries could not be loaded: {error.message}
         </p>
       )}
 
       {actionError && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm font-medium text-bbc-red">
           {actionError}
         </p>
       )}
 
-      {isLoading && <p className="text-sm text-slate-500">Loading…</p>}
+      {isLoading && <p className="text-sm text-bbc-muted">Loading…</p>}
 
-      {!isLoading && entries.length === 0 && !isFormOpen && (
+      {!isLoading && entries.length === 0 && (
         <EmptyState
           icon={BookOpen}
           title="No entries yet"
@@ -188,7 +185,7 @@ function Library() {
 
       {!isLoading && visibleEntries.length > 0 && (
         <>
-          <p className="text-xs text-slate-500">
+          <p className="text-[10px] font-bold tracking-wide text-bbc-muted uppercase">
             {visibleEntries.length}{' '}
             {visibleEntries.length === 1 ? 'entry' : 'entries'}
           </p>

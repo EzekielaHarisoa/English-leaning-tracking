@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import Button from '../components/Button.jsx'
 import Card from '../components/Card.jsx'
 import EmptyState from '../components/EmptyState.jsx'
+import PageHeader from '../components/PageHeader.jsx'
 import PhaseStepper from '../components/PhaseStepper.jsx'
 import ReviewQuestion from '../components/ReviewQuestion.jsx'
 import ReviewSummary from '../components/ReviewSummary.jsx'
@@ -99,21 +100,21 @@ function Review() {
   }
 
   const header = (
-    <header>
-      <h2 className="text-2xl font-semibold tracking-tight">Weekly Review</h2>
-      <p className="mt-1 text-sm text-slate-500">
-        {weekLabel
+    <PageHeader
+      title="Weekly Review"
+      description={
+        weekLabel
           ? `Week ${weekLabel} · answers are saved as you go, so you can stop and resume.`
-          : 'Monday to Sunday revision session.'}
-      </p>
-    </header>
+          : 'Monday to Sunday revision session.'
+      }
+    />
   )
 
   if (error) {
     return (
       <section className="space-y-6">
         {header}
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm font-medium text-bbc-red">
           This week's review could not be loaded: {error.message}
         </p>
       </section>
@@ -124,7 +125,7 @@ function Review() {
     return (
       <section className="space-y-6">
         {header}
-        <p className="text-sm text-slate-500">Preparing this week's session…</p>
+        <p className="text-sm text-bbc-muted">Preparing this week's session…</p>
       </section>
     )
   }
@@ -193,7 +194,7 @@ function Review() {
       <PhaseStepper currentPhase={currentPhaseId} />
 
       {actionError && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm font-medium text-bbc-red">
           {actionError}
         </p>
       )}
@@ -203,7 +204,7 @@ function Review() {
         description={phase.description}
         action={
           phaseEntryIds.length > 0 && currentPhaseId !== SUMMARY_PHASE ? (
-            <span className="text-xs text-slate-500">
+            <span className="text-xs font-bold text-bbc-black">
               {Math.min(answeredIds.size, phaseEntryIds.length)}/
               {phaseEntryIds.length}
             </span>
@@ -221,7 +222,7 @@ function Review() {
             onSubmit={(payload) => handleAnswer(pendingEntries[0].id, payload)}
           />
         ) : (
-          <p className="text-sm text-slate-600">{emptyMessage}</p>
+          <p className="text-sm text-bbc-muted">{emptyMessage}</p>
         )}
       </Card>
 

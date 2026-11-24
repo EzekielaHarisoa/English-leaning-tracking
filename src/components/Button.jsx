@@ -1,21 +1,21 @@
 const VARIANTS = {
-  primary: 'bg-slate-900 text-white hover:bg-slate-800',
+  primary: 'bg-bbc-black text-white hover:bg-bbc-red',
   secondary:
-    'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900',
-  ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
-  danger: 'bg-red-600 text-white hover:bg-red-500',
+    'border border-bbc-border bg-white text-bbc-black hover:border-bbc-black hover:bg-bbc-grey',
+  ghost: 'text-bbc-black hover:bg-bbc-grey',
+  danger: 'bg-bbc-red text-white hover:bg-bbc-red-dark',
 }
 
 const SIZES = {
-  sm: 'h-8 gap-1.5 px-3 text-xs',
+  sm: 'h-8 gap-1.5 px-2.5 text-xs',
   md: 'h-10 gap-2 px-4 text-sm',
 }
 
 /**
  * Button primitive.
  *
- * `type` defaults to "button": inside a form, a bare <button> submits, and
- * that is never what an action button in this app should do.
+ * Square, bold and flat: no shadow, no rounding. `type` defaults to "button"
+ * so a control inside a form never submits by accident.
  */
 function Button({
   variant = 'primary',
@@ -27,7 +27,7 @@ function Button({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center rounded-lg font-medium transition-colors focus-visible:ring-2 focus-visible:ring-slate-900/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
+      className={`inline-flex items-center justify-center font-bold tracking-tight transition-colors focus-visible:ring-2 focus-visible:ring-bbc-red/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40 ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
       {...props}
     />
   )
