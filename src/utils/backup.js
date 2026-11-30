@@ -20,7 +20,15 @@ import { REVIEW_PHASES } from './reviewPhases.js'
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 const PHASE_IDS = REVIEW_PHASES.map((phase) => phase.id)
-const OPTIONAL_ENTRY_TEXT_FIELDS = ['translation', 'example', 'notes']
+const OPTIONAL_ENTRY_TEXT_FIELDS = [
+  'translation',
+  'synonyms',
+  'antonyms',
+  'example',
+  'notes',
+  'category',
+  'date',
+]
 
 function isPlainObject(value) {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -60,6 +68,11 @@ function checkEntry(entry, index) {
       `${where} has an invalid "${field}".`,
     )
   }
+
+  check(
+    entry.date === undefined || ISO_DATE.test(entry.date),
+    `${where} has an invalid date.`,
+  )
 }
 
 function checkReview(review, index) {

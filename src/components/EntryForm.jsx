@@ -1,41 +1,55 @@
 import { useState } from 'react'
 import {
+  ENTRY_CATEGORY_VALUES,
   ENTRY_TYPES,
-  ENTRY_TYPE_VALUES,
+  ENTRY_TYPE_OPTIONS,
 } from '../utils/constants.js'
-import { ENTRY_TYPE_LABELS, ENTRY_TYPE_TERM_LABELS } from '../utils/labels.js'
+import {
+  ENTRY_CATEGORY_LABELS,
+  ENTRY_TYPE_LABELS,
+  ENTRY_TYPE_TERM_LABELS,
+} from '../utils/labels.js'
+import { toISODate } from '../utils/date.js'
 import { normalizeEntryDraft, validateEntryDraft } from '../utils/validation.js'
 import Button from './Button.jsx'
 import Field from './Field.jsx'
 
-const EMPTY_DRAFT = {
-  type: ENTRY_TYPES.VOCABULARY,
-  term: '',
-  meaning: '',
-  translation: '',
-  example: '',
-  notes: '',
-  partOfSpeech: '',
-  baseVerb: '',
-  separable: false,
-  form: '',
+function createEmptyDraft() {
+  return {
+    type: ENTRY_TYPES.NOUN,
+    term: '',
+    meaning: '',
+    translation: '',
+    example: '',
+    notes: '',
+    synonyms: '',
+    antonyms: '',
+    category: '',
+    baseVerb: '',
+    separable: false,
+    form: '',
+    date: toISODate(new Date()),
+  }
 }
 
-const PARTS_OF_SPEECH = [
-  'noun',
-  'verb',
-  'adjective',
-  'adverb',
-  'phrase',
-  'other',
-]
+/** Editing an older entry: it may predate the date field, so fall back to the
+ * day it was created. */
+function initialDraft(entry) {
+  if (!entry) return createEmptyDraft()
+
+  return {
+    ...createEmptyDraft(),
+    ...entry,
+    date: entry.date ?? toISODate(new Date(entry.createdAt)),
+  }
+}
 
 /**
  * One form for all four categories: the type selector drives which extra
  * fields appear, while the shared fields stay in the same order.
  */
 function EntryForm({ initialEntry = null, onSubmit, onCancel }) {
-  const [draft, setDraft] = useState(() => ({ ...EMPTY_DRAFT, ...initialEntry }))
+  const [draft, setDraft] = useState(() => initialDraft(initialEntry))
   const [errors, setErrors] = useState({})
   const [submitError, setSubmitError] = useState(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -73,17 +87,35 @@ function EntryForm({ initialEntry = null, onSubmit, onCancel }) {
     <form className="grid gap-4" onSubmit={handleSubmit} noValidate>
       <Field
         id="entry-type"
-        label="Category"
+        label="Type"
         as="select"
         value={draft.type}
         onChange={handleChange('type')}
       >
-        {ENTRY_TYPE_VALUES.map((type) => (
+        {ENTRY_TYPE_OPTIONS.map((type) => (
           <option key={type} value={type}>
             {ENTRY_TYPE_LABELS[type]}
           </option>
         ))}
       </Field>
+
+      {draft.type !== ENTRY_TYPES.GRAMMAR && (
+        <Field
+          id="entry-category"
+          label="Category"
+          hint="Word class or expression type, e.g. adverb, phrasal verb."
+          as="select"
+          value={draft.category}
+          onChange={handleChange('category')}
+        >
+          <option value="">Not specified</option>
+          {ENTRY_CATEGORY_VALUES.map((category) => (
+            <option key={category} value={category}>
+              {ENTRY_CATEGORY_LABELS[category]}
+            </option>
+          ))}
+        </Field>
+      )}
 
       <Field
         id="entry-term"
@@ -106,23 +138,6 @@ function EntryForm({ initialEntry = null, onSubmit, onCancel }) {
         required
       />
 
-      {draft.type === ENTRY_TYPES.VOCABULARY && (
-        <Field
-          id="entry-pos"
-          label="Part of speech"
-          as="select"
-          value={draft.partOfSpeech}
-          onChange={handleChange('partOfSpeech')}
-        >
-          <option value="">Not specified</option>
-          {PARTS_OF_SPEECH.map((part) => (
-            <option key={part} value={part}>
-              {part[0].toUpperCase() + part.slice(1)}
-            </option>
-          ))}
-        </Field>
-      )}
-
       {draft.type === ENTRY_TYPES.PHRASAL_VERB && (
         <>
           <Field
@@ -133,12 +148,12 @@ function EntryForm({ initialEntry = null, onSubmit, onCancel }) {
             onChange={handleChange('baseVerb')}
           />
 
-          <label className="flex items-center gap-2 text-sm font-medium text-bbc-black">
+          <label className="flex items-center gap-2 text-sm font-medium text-ink">
             <input
               type="checkbox"
               checked={draft.separable}
               onChange={handleChange('separable')}
-              className="size-4 border-bbc-border accent-bbc-red"
+              className="size-4 rounded border-ink/30 accent-ink"
             />
             Separable phrasal verb
           </label>
@@ -162,11 +177,30 @@ function EntryForm({ initialEntry = null, onSubmit, onCancel }) {
         onChange={handleChange('translation')}
       />
 
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field
+          id="entry-synonyms"
+          label="Synonyms"
+          hint="Separate with commas, e.g. finally, at last."
+          value={draft.synonyms}
+          onChange={handleChange('synonyms')}
+        />
+
+        <Field
+          id="entry-antonyms"
+          label="Antonyms"
+          hint="Separate with commas, e.g. initially, at first."
+          value={draft.antonyms}
+          onChange={handleChange('antonyms')}
+        />
+      </div>
+
       <Field
         id="entry-example"
-        label="Example"
+        label="Examples"
+        hint="One example per line."
         as="textarea"
-        rows={2}
+        rows={3}
         value={draft.example}
         onChange={handleChange('example')}
       />
@@ -180,8 +214,18 @@ function EntryForm({ initialEntry = null, onSubmit, onCancel }) {
         onChange={handleChange('notes')}
       />
 
+      <Field
+        id="entry-date"
+        label="Date"
+        hint="The day you recorded it. Used to filter the library."
+        type="date"
+        value={draft.date}
+        onChange={handleChange('date')}
+        error={errors.date}
+      />
+
       {submitError && (
-        <p role="alert" className="text-sm font-medium text-bbc-red">
+        <p role="alert" className="text-sm font-medium text-flare">
           {submitError}
         </p>
       )}

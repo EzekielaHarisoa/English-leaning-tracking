@@ -1,4 +1,5 @@
 import {
+  ENTRY_TYPES,
   ENTRY_TYPE_VALUES,
   MASTERY_STATUSES,
   REVIEW_OUTCOMES,
@@ -30,12 +31,17 @@ export function masteryProfile(entries) {
   }
 }
 
-/** One row per category, so an empty category still shows up as zero. */
+/**
+ * One row per type, so an empty type still shows up as zero. The superseded
+ * "vocabulary" type only appears when older entries still use it.
+ */
 export function categoryMastery(entries) {
   return ENTRY_TYPE_VALUES.map((type) => ({
     type,
     ...masteryProfile(entries.filter((entry) => entry.type === type)),
-  }))
+  })).filter(
+    (row) => row.type !== ENTRY_TYPES.VOCABULARY || row.total > 0,
+  )
 }
 
 export function reviewSummary(reviews) {

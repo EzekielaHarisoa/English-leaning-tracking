@@ -117,7 +117,7 @@ function Settings() {
         <p
           role={feedback.tone === 'error' ? 'alert' : 'status'}
           className={`text-sm font-medium ${
-            feedback.tone === 'error' ? 'text-bbc-red' : 'text-emerald-700'
+            feedback.tone === 'error' ? 'text-flare' : 'text-emerald-700'
           }`}
         >
           {feedback.message}
@@ -129,7 +129,7 @@ function Settings() {
           title="Export"
           description="One JSON file with every entry, review and weekly session."
         >
-          <p className="text-sm text-bbc-muted">
+          <p className="text-sm text-muted">
             Keep the file somewhere safe: it is the only copy that survives this
             browser.
           </p>
@@ -145,7 +145,7 @@ function Settings() {
           title="Import"
           description="Restores a JSON file exported from this app."
         >
-          <p className="text-sm text-bbc-muted">
+          <p className="text-sm text-muted">
             Importing replaces everything stored here. The file is fully checked
             before a single record is written.
           </p>
@@ -167,16 +167,16 @@ function Settings() {
           <div className="grid gap-3">
             {pending ? (
               <>
-                <div className="border border-bbc-border border-l-4 border-l-bbc-black bg-bbc-grey px-3 py-2 text-sm">
-                  <p className="font-bold text-bbc-black">
+                <div className="rounded-xl border-2 border-ink bg-pink-soft px-3 py-2 text-sm">
+                  <p className="font-bold text-ink">
                     {pending.fileName}
                   </p>
-                  <p className="mt-0.5 text-bbc-muted">
+                  <p className="mt-0.5 text-muted">
                     {summarizeBackup(pending.backup)}
                   </p>
                 </div>
 
-                <p className="text-sm text-bbc-black">
+                <p className="text-sm text-ink">
                   Replacing your data cannot be undone. Export a backup first if
                   you want to keep the current records.
                 </p>
@@ -205,10 +205,10 @@ function Settings() {
                   accept="application/json,.json"
                   onChange={handleFile}
                   aria-label="Backup file to import"
-                  className="block w-full text-sm text-bbc-muted file:mr-3 file:cursor-pointer file:border-0 file:bg-bbc-black file:px-4 file:py-2 file:text-sm file:font-bold file:text-white hover:file:bg-bbc-red"
+                  className="block w-full text-sm text-muted file:mr-3 file:cursor-pointer file:rounded-full file:border-2 file:border-ink file:bg-ink file:px-4 file:py-2 file:text-sm file:font-bold file:text-paper hover:file:border-flare hover:file:bg-flare"
                 />
                 {!importError && (
-                  <p className="text-sm text-bbc-muted">
+                  <p className="text-sm text-muted">
                     Nothing is written until you confirm on the next screen.
                   </p>
                 )}
@@ -216,7 +216,7 @@ function Settings() {
             )}
 
             {importError && (
-              <p role="alert" className="text-sm font-medium text-bbc-red">
+              <p role="alert" className="text-sm font-medium text-flare">
                 {importError}
               </p>
             )}

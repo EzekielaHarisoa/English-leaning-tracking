@@ -48,6 +48,15 @@ export function formatDayLabel(value) {
   return formatShortDay(parseISODate(value))
 }
 
+/** "24 Nov 2026" from a stored `YYYY-MM-DD` date, in local time. */
+export function formatISODate(value) {
+  return parseISODate(value).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+}
+
 /** "24 Nov 2026", for a stored ISO timestamp. */
 export function formatStoredDate(value) {
   return new Date(value).toLocaleDateString('en-GB', {

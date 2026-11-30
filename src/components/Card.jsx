@@ -3,17 +3,17 @@ function Card({ title, description, action, children, className = '', ...props }
 
   return (
     <section
-      className={`border border-bbc-border border-t-2 border-t-bbc-black bg-white ${className}`}
+      className={`rounded-2xl border-2 border-ink bg-card ${className}`}
       {...props}
     >
       {hasHeader && (
-        <header className="flex items-start justify-between gap-4 border-b border-bbc-border px-4 py-3">
+        <header className="flex items-start justify-between gap-4 border-b border-ink/15 px-4 py-3">
           <div className="min-w-0">
             {title && (
-              <h3 className="text-sm font-extrabold text-bbc-black">{title}</h3>
+              <h3 className="text-sm font-black text-ink">{title}</h3>
             )}
             {description && (
-              <p className="mt-0.5 text-xs text-bbc-muted">{description}</p>
+              <p className="mt-0.5 text-xs text-muted">{description}</p>
             )}
           </div>
           {action && <div className="shrink-0">{action}</div>}

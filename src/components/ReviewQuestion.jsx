@@ -11,11 +11,12 @@ import {
 } from '../utils/review.js'
 import Button from './Button.jsx'
 import Field from './Field.jsx'
+import Sparkle from './Sparkle.jsx'
 
 const RESULT_STYLES = {
-  [REVIEW_OUTCOMES.CORRECT]: 'border-emerald-600 bg-emerald-50 text-emerald-900',
-  [REVIEW_OUTCOMES.PARTIAL]: 'border-amber-500 bg-amber-50 text-amber-900',
-  [REVIEW_OUTCOMES.INCORRECT]: 'border-bbc-red bg-red-50 text-red-900',
+  [REVIEW_OUTCOMES.CORRECT]: 'border-[#57a377] bg-mint text-[#16452c]',
+  [REVIEW_OUTCOMES.PARTIAL]: 'border-[#e0ad3a] bg-butter text-[#5a3d00]',
+  [REVIEW_OUTCOMES.INCORRECT]: 'border-flare bg-[#fbe0e7] text-[#7a1236]',
 }
 
 const RESULT_LABELS = {
@@ -61,12 +62,12 @@ function ReviewQuestion({ entry, mode, pool, onSubmit }) {
 
   /** Colour the right answer green and a wrong pick red, once checked. */
   function choiceClasses(option) {
-    if (outcome === null) return ''
+    if (outcome === null) return 'hover:bg-pink-soft'
     if (option === entry.term) {
-      return 'border-emerald-600 bg-emerald-50 text-emerald-900'
+      return 'border-[#57a377] bg-mint text-[#16452c]'
     }
-    if (option === selected) return 'border-bbc-red bg-red-50 text-red-900'
-    return ''
+    if (option === selected) return 'border-flare bg-[#fbe0e7] text-[#7a1236]'
+    return 'opacity-60'
   }
 
   function chooseOption(option) {
@@ -122,23 +123,29 @@ function ReviewQuestion({ entry, mode, pool, onSubmit }) {
   }
 
   return (
-    <div className="grid gap-4">
-      <div>
-        <p className="text-[10px] font-bold tracking-wide text-bbc-red uppercase">
-          {isFree ? 'Use it in context' : 'Which term is this?'}
+    <div className="grid gap-5">
+      <div className="relative px-2 text-center">
+        <span className="inline-flex rounded-full border-2 border-ink bg-pink px-3 py-1 text-[10px] font-black tracking-[0.18em] text-ink uppercase">
+          {isFree ? 'In your own words' : 'The question'}
+        </span>
+        <p className="mx-auto mt-3 max-w-md text-xl leading-snug font-black text-ink">
+          {prompt}
         </p>
-        <p className="mt-1 text-base font-bold text-bbc-black">{prompt}</p>
+        <Sparkle
+          size={18}
+          className="absolute top-0 right-0 text-pink"
+        />
       </div>
 
       {isChoice && (
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="flex flex-wrap justify-center gap-2">
           {options.map((option) => (
             <Button
               key={option}
               variant="secondary"
               onClick={() => chooseOption(option)}
               disabled={outcome !== null || isSaving}
-              className={`h-auto justify-start px-3 py-2 text-left ${choiceClasses(option)}`}
+              className={`h-auto rounded-xl px-4 py-2 text-base disabled:opacity-100 ${choiceClasses(option)}`}
             >
               {option}
             </Button>
@@ -185,7 +192,7 @@ function ReviewQuestion({ entry, mode, pool, onSubmit }) {
       )}
 
       {saveError && (
-        <p role="alert" className="text-sm font-medium text-bbc-red">
+        <p role="alert" className="text-sm font-bold text-flare">
           Your answer could not be saved: {saveError}
         </p>
       )}
@@ -193,9 +200,9 @@ function ReviewQuestion({ entry, mode, pool, onSubmit }) {
       {outcome && (
         <div
           role="status"
-          className={`border-l-4 px-3 py-2 text-sm ${RESULT_STYLES[outcome]}`}
+          className={`rounded-xl border-2 px-3 py-2 text-sm ${RESULT_STYLES[outcome]}`}
         >
-          <p className="font-medium">{RESULT_LABELS[outcome]}</p>
+          <p className="font-black">{RESULT_LABELS[outcome]}</p>
           <p className="mt-0.5">
             Expected: <span className="font-semibold">{entry.term}</span>
             {entry.translation ? ` — ${entry.translation}` : ''}

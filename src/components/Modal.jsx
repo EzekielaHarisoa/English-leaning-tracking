@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react'
  * Modal primitive built on the native <dialog> element.
  *
  * The browser provides the focus trap, Escape and the backdrop; this adds the
- * BBC chrome (red top rule, square corners, sticky header) and keeps the page
+ * card chrome (ink outline, rounded corners, sticky header) and keeps the page
  * from scrolling behind the panel.
  */
 function Modal({ title, description, onClose, children }) {
@@ -46,18 +46,18 @@ function Modal({ title, description, onClose, children }) {
       onClick={(event) => {
         if (event.target === dialogRef.current) onClose()
       }}
-      className="m-auto max-h-[calc(100dvh-3rem)] w-[calc(100%-1.5rem)] max-w-xl overflow-y-auto border border-bbc-border border-t-4 border-t-bbc-red bg-white p-0 backdrop:bg-bbc-black/70"
+      className="m-auto max-h-[calc(100dvh-3rem)] w-[calc(100%-1.5rem)] max-w-xl overflow-y-auto rounded-3xl border-2 border-ink bg-card p-0 backdrop:bg-ink/40"
     >
-      <header className="sticky top-0 flex items-start justify-between gap-4 border-b border-bbc-border bg-white px-4 py-3">
+      <header className="sticky top-0 flex items-start justify-between gap-4 border-b-2 border-ink/10 bg-card px-5 py-4">
         <div className="min-w-0">
           <h2
             id="modal-title"
-            className="text-lg font-extrabold tracking-tight text-bbc-black"
+            className="text-lg font-black tracking-tight text-ink"
           >
             {title}
           </h2>
           {description && (
-            <p id="modal-description" className="mt-0.5 text-xs text-bbc-muted">
+            <p id="modal-description" className="mt-0.5 text-xs text-muted">
               {description}
             </p>
           )}
@@ -67,13 +67,13 @@ function Modal({ title, description, onClose, children }) {
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="-mt-1 -mr-1 inline-flex size-8 shrink-0 items-center justify-center text-bbc-black hover:bg-bbc-grey focus-visible:ring-2 focus-visible:ring-bbc-red/50 focus-visible:outline-none"
+          className="-mt-1 -mr-1 inline-flex size-8 shrink-0 items-center justify-center rounded-full text-ink hover:bg-pink-soft focus-visible:ring-2 focus-visible:ring-flare/40 focus-visible:outline-none"
         >
           <X size={18} aria-hidden="true" />
         </button>
       </header>
 
-      <div className="px-4 py-4">{children}</div>
+      <div className="px-5 py-5">{children}</div>
     </dialog>
   )
 }

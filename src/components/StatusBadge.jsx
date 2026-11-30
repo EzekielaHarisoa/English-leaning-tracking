@@ -1,7 +1,7 @@
 import { MASTERY_STATUS_LABELS } from '../utils/labels.js'
 import { STATUS_DOT_CLASSES, STATUS_PILL_CLASSES } from './statusStyles.js'
 
-const FALLBACK = { dot: 'bg-slate-400', pill: 'bg-bbc-grey text-bbc-black' }
+const FALLBACK = { dot: 'bg-[#bdb3a4]', pill: 'border-ink/20 bg-card text-muted' }
 
 /**
  * Mastery status label. Labels are display concerns, so they live here rather
@@ -15,9 +15,9 @@ function StatusBadge({ status, className = '' }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-bold tracking-wide uppercase ${style.pill} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-bold tracking-wide uppercase ${style.pill} ${className}`}
     >
-      <span className={`size-1.5 ${style.dot}`} aria-hidden="true" />
+      <span className={`size-1.5 rounded-full ${style.dot}`} aria-hidden="true" />
       {label}
     </span>
   )

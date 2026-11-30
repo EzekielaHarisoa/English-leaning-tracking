@@ -6,7 +6,8 @@ import { DB_NAME } from '../utils/constants.js'
  *
  * entries        one row per learning item
  *                { id, type, term, meaning, translation?, example?, notes?, status,
- *                  partOfSpeech?, baseVerb?, separable?, form?, createdAt, updatedAt }
+ *                  category?, synonyms?, antonyms?, date?, baseVerb?, separable?,
+ *                  form?, createdAt, updatedAt }
  * reviews        one immutable row per answered question (revision history)
  *                { id, entryId, sessionId, reviewedAt, weekStart, phase, mode,
  *                  prompt, expected?, answer, outcome, selfRating?, statusBefore, statusAfter }

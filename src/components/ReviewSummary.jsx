@@ -57,10 +57,10 @@ function ReviewSummary({ reviews, entries }) {
       </dl>
 
       <div>
-        <h4 className="text-sm font-extrabold text-bbc-black">Mastery changes</h4>
+        <h4 className="text-sm font-black text-ink">Mastery changes</h4>
 
         {transitions.length === 0 ? (
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-muted">
             No status changed in this session.
           </p>
         ) : (
@@ -68,13 +68,13 @@ function ReviewSummary({ reviews, entries }) {
             {transitions.map(({ entryId, before, after }) => (
               <li
                 key={entryId}
-                className="flex flex-wrap items-center gap-2 border border-bbc-border px-3 py-2 text-sm"
+                className="flex flex-wrap items-center gap-2 rounded-xl border-2 border-ink/15 bg-paper px-3 py-2 text-sm"
               >
-                <span className="font-bold text-bbc-black">
+                <span className="font-bold text-ink">
                   {entryById.get(entryId)?.term ?? 'Deleted entry'}
                 </span>
                 <StatusBadge status={before} />
-                <span className="text-slate-400" aria-hidden="true">
+                <span className="text-muted" aria-hidden="true">
                   →
                 </span>
                 <StatusBadge status={after} />

@@ -27,9 +27,9 @@ const MASTERY_SEGMENTS = MASTERY_STATUS_ORDER.map((status) => ({
 }))
 
 const OUTCOME_SEGMENTS = [
-  { key: 'correct', className: 'bg-emerald-500', label: 'Correct' },
-  { key: 'partial', className: 'bg-amber-500', label: 'Partial' },
-  { key: 'incorrect', className: 'bg-red-500', label: 'Incorrect' },
+  { key: 'correct', className: 'bg-[#57a377]', label: 'Correct' },
+  { key: 'partial', className: 'bg-[#e0ad3a]', label: 'Partial' },
+  { key: 'incorrect', className: 'bg-flare', label: 'Incorrect' },
 ]
 
 function segmentsFor(definitions, values) {
@@ -48,7 +48,7 @@ function weekDetail(week) {
 
 function Legend({ items }) {
   return (
-    <div className="flex flex-wrap gap-3 text-xs text-bbc-muted">
+    <div className="flex flex-wrap gap-3 text-xs text-muted">
       {items.map(({ key, className, label }) => (
         <span key={key} className="inline-flex items-center gap-1.5">
           <span className={`size-2 rounded-full ${className}`} aria-hidden="true" />
@@ -64,8 +64,8 @@ function BarRow({ label, detail, segments, total }) {
   return (
     <div className="grid gap-1.5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
-        <span className="font-bold text-bbc-black">{label}</span>
-        <span className="text-xs text-bbc-muted">{detail}</span>
+        <span className="font-bold text-ink">{label}</span>
+        <span className="text-xs text-muted">{detail}</span>
       </div>
       <StackedBar segments={segments} total={total} />
     </div>
@@ -90,10 +90,10 @@ function Progress() {
         description="Where your library is today, and how your answers have gone over the last weeks."
       />
 
-      {isLoading && <p className="text-sm text-bbc-muted">Loading…</p>}
+      {isLoading && <p className="text-sm text-muted">Loading…</p>}
 
       {error && (
-        <p role="alert" className="text-sm font-medium text-bbc-red">
+        <p role="alert" className="text-sm font-medium text-flare">
           Your progress could not be loaded: {error.message}
         </p>
       )}
@@ -123,7 +123,7 @@ function Progress() {
             description="How each category is spread across the four levels."
           >
             {entries.length === 0 ? (
-              <p className="text-sm text-bbc-muted">
+              <p className="text-sm text-muted">
                 The library is empty, so there is nothing to chart yet.
               </p>
             ) : (
@@ -152,7 +152,7 @@ function Progress() {
             description="Answers recorded in each weekly review, by outcome."
           >
             {answers.total === 0 ? (
-              <p className="text-sm text-bbc-muted">
+              <p className="text-sm text-muted">
                 No answers recorded yet. Finish a weekly review and its results
                 will show up here.
               </p>

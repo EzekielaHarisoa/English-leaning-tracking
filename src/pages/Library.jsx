@@ -13,7 +13,7 @@ import {
   deleteEntry,
   updateEntry,
 } from '../services/entryService.js'
-import { ENTRY_TYPE_VALUES, MASTERY_STATUS_VALUES } from '../utils/constants.js'
+import { ENTRY_TYPE_OPTIONS, MASTERY_STATUS_VALUES } from '../utils/constants.js'
 import {
   ENTRY_TYPE_LABELS,
   MASTERY_STATUS_LABELS,
@@ -22,7 +22,14 @@ import {
 function matchesSearch(entry, query) {
   if (!query) return true
 
-  return [entry.term, entry.meaning, entry.translation, entry.example].some(
+  return [
+    entry.term,
+    entry.meaning,
+    entry.translation,
+    entry.synonyms,
+    entry.antonyms,
+    entry.example,
+  ].some(
     (value) => value?.toLowerCase().includes(query),
   )
 }
@@ -32,6 +39,8 @@ function Library() {
   const [search, setSearch] = useState('')
   const [typeFilter, setTypeFilter] = useState('all')
   const [statusFilter, setStatusFilter] = useState('all')
+  const [fromDate, setFromDate] = useState('')
+  const [toDate, setToDate] = useState('')
   const [editingEntry, setEditingEntry] = useState(null)
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [actionError, setActionError] = useState(null)
@@ -39,13 +48,18 @@ function Library() {
   const visibleEntries = useMemo(() => {
     const query = search.trim().toLowerCase()
 
-    return entries.filter(
-      (entry) =>
+    return entries.filter((entry) => {
+      const entryDate = entry.date ?? entry.createdAt.slice(0, 10)
+
+      return (
         (typeFilter === 'all' || entry.type === typeFilter) &&
         (statusFilter === 'all' || entry.status === statusFilter) &&
-        matchesSearch(entry, query),
-    )
-  }, [entries, search, typeFilter, statusFilter])
+        (!fromDate || entryDate >= fromDate) &&
+        (!toDate || entryDate <= toDate) &&
+        matchesSearch(entry, query)
+      )
+    })
+  }, [entries, search, typeFilter, statusFilter, fromDate, toDate])
 
   function openCreate() {
     setEditingEntry(null)
@@ -112,7 +126,7 @@ function Library() {
         </Modal>
       )}
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3">
         <Field
           id="library-search"
           label="Search"
@@ -121,50 +135,70 @@ function Library() {
           onChange={(event) => setSearch(event.target.value)}
         />
 
-        <Field
-          id="library-type"
-          label="Category"
-          as="select"
-          value={typeFilter}
-          onChange={(event) => setTypeFilter(event.target.value)}
-        >
-          <option value="all">All categories</option>
-          {ENTRY_TYPE_VALUES.map((type) => (
-            <option key={type} value={type}>
-              {ENTRY_TYPE_LABELS[type]}
-            </option>
-          ))}
-        </Field>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Field
+            id="library-type"
+            label="Type"
+            as="select"
+            value={typeFilter}
+            onChange={(event) => setTypeFilter(event.target.value)}
+          >
+            <option value="all">All types</option>
+            {ENTRY_TYPE_OPTIONS.map((type) => (
+              <option key={type} value={type}>
+                {ENTRY_TYPE_LABELS[type]}
+              </option>
+            ))}
+          </Field>
 
-        <Field
-          id="library-status"
-          label="Mastery"
-          as="select"
-          value={statusFilter}
-          onChange={(event) => setStatusFilter(event.target.value)}
-        >
-          <option value="all">All statuses</option>
-          {MASTERY_STATUS_VALUES.map((status) => (
-            <option key={status} value={status}>
-              {MASTERY_STATUS_LABELS[status]}
-            </option>
-          ))}
-        </Field>
+          <Field
+            id="library-status"
+            label="Mastery"
+            as="select"
+            value={statusFilter}
+            onChange={(event) => setStatusFilter(event.target.value)}
+          >
+            <option value="all">All statuses</option>
+            {MASTERY_STATUS_VALUES.map((status) => (
+              <option key={status} value={status}>
+                {MASTERY_STATUS_LABELS[status]}
+              </option>
+            ))}
+          </Field>
+
+          <Field
+            id="library-from"
+            label="From"
+            type="date"
+            value={fromDate}
+            max={toDate || undefined}
+            onChange={(event) => setFromDate(event.target.value)}
+          />
+
+          <Field
+            id="library-to"
+            label="To"
+            type="date"
+            value={toDate}
+            min={fromDate || undefined}
+            onChange={(event) => setToDate(event.target.value)}
+          />
+        </div>
       </div>
 
       {error && (
-        <p role="alert" className="text-sm font-medium text-bbc-red">
+        <p role="alert" className="text-sm font-medium text-flare">
           Your entries could not be loaded: {error.message}
         </p>
       )}
 
       {actionError && (
-        <p role="alert" className="text-sm font-medium text-bbc-red">
+        <p role="alert" className="text-sm font-medium text-flare">
           {actionError}
         </p>
       )}
 
-      {isLoading && <p className="text-sm text-bbc-muted">Loading…</p>}
+      {isLoading && <p className="text-sm text-muted">Loading…</p>}
 
       {!isLoading && entries.length === 0 && (
         <EmptyState
@@ -185,7 +219,7 @@ function Library() {
 
       {!isLoading && visibleEntries.length > 0 && (
         <>
-          <p className="text-[10px] font-bold tracking-wide text-bbc-muted uppercase">
+          <p className="text-[10px] font-black tracking-[0.16em] text-muted uppercase">
             {visibleEntries.length}{' '}
             {visibleEntries.length === 1 ? 'entry' : 'entries'}
           </p>

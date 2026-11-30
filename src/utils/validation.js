@@ -1,6 +1,25 @@
 import { ENTRY_TYPES } from './constants.js'
 
-const OPTIONAL_TEXT_FIELDS = ['translation', 'example', 'notes']
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
+
+const OPTIONAL_TEXT_FIELDS = [
+  'translation',
+  'synonyms',
+  'antonyms',
+  'example',
+  'notes',
+]
+
+/**
+ * The examples of one entry, one per line: blank lines are dropped so the card
+ * can print each example on its own line, however the user spaced them.
+ */
+export function splitExampleLines(value) {
+  return (value ?? '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+}
 
 /**
  * Pure validation for the entry form. Returns a map of field => message.
@@ -20,6 +39,10 @@ export function validateEntryDraft(draft) {
         : 'Please enter a meaning.'
   }
 
+  if (!ISO_DATE.test(draft.date ?? '')) {
+    errors.date = 'Please choose a date.'
+  }
+
   return errors
 }
 
@@ -34,13 +57,17 @@ export function normalizeEntryDraft(draft) {
     meaning: draft.meaning.trim(),
   }
 
+  if (draft.date) entry.date = draft.date
+
   for (const field of OPTIONAL_TEXT_FIELDS) {
     const value = draft[field]?.trim()
-    if (value) entry[field] = value
+    if (!value) continue
+    entry[field] =
+      field === 'example' ? splitExampleLines(value).join('\n') : value
   }
 
-  if (draft.type === ENTRY_TYPES.VOCABULARY && draft.partOfSpeech) {
-    entry.partOfSpeech = draft.partOfSpeech
+  if (draft.category && draft.type !== ENTRY_TYPES.GRAMMAR) {
+    entry.category = draft.category
   }
 
   if (draft.type === ENTRY_TYPES.PHRASAL_VERB) {

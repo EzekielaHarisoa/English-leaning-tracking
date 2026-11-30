@@ -114,7 +114,7 @@ function Review() {
     return (
       <section className="space-y-6">
         {header}
-        <p role="alert" className="text-sm font-medium text-bbc-red">
+        <p role="alert" className="text-sm font-medium text-flare">
           This week's review could not be loaded: {error.message}
         </p>
       </section>
@@ -125,7 +125,7 @@ function Review() {
     return (
       <section className="space-y-6">
         {header}
-        <p className="text-sm text-bbc-muted">Preparing this week's session…</p>
+        <p className="text-sm text-muted">Preparing this week's session…</p>
       </section>
     )
   }
@@ -194,7 +194,7 @@ function Review() {
       <PhaseStepper currentPhase={currentPhaseId} />
 
       {actionError && (
-        <p role="alert" className="text-sm font-medium text-bbc-red">
+        <p role="alert" className="text-sm font-medium text-flare">
           {actionError}
         </p>
       )}
@@ -204,7 +204,7 @@ function Review() {
         description={phase.description}
         action={
           phaseEntryIds.length > 0 && currentPhaseId !== SUMMARY_PHASE ? (
-            <span className="text-xs font-bold text-bbc-black">
+            <span className="text-xs font-bold text-ink">
               {Math.min(answeredIds.size, phaseEntryIds.length)}/
               {phaseEntryIds.length}
             </span>
@@ -222,7 +222,7 @@ function Review() {
             onSubmit={(payload) => handleAnswer(pendingEntries[0].id, payload)}
           />
         ) : (
-          <p className="text-sm text-bbc-muted">{emptyMessage}</p>
+          <p className="text-sm text-muted">{emptyMessage}</p>
         )}
       </Card>
 

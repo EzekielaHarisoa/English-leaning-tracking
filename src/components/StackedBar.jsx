@@ -17,7 +17,7 @@ function StackedBar({ segments, total, className = '' }) {
       role="img"
       aria-label={description || 'No data'}
       title={description || undefined}
-      className={`flex h-2 overflow-hidden bg-bbc-grey ${className}`}
+      className={`flex h-2.5 overflow-hidden rounded-full border border-ink/15 bg-pink-soft ${className}`}
     >
       {visible.map((segment) => (
         <span

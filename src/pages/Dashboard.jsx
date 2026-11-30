@@ -8,6 +8,7 @@ import PageHeader from '../components/PageHeader.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
 import { useEntries } from '../hooks/useEntries.js'
 import {
+  ENTRY_TYPES,
   ENTRY_TYPE_VALUES,
   MASTERY_STATUSES,
   MASTERY_STATUS_ORDER,
@@ -23,6 +24,14 @@ function Dashboard() {
   const { entries, isLoading, error } = useEntries()
 
   const byType = useMemo(() => countBy(entries, 'type'), [entries])
+  // The superseded "vocabulary" type only shows up when older entries use it.
+  const typeRows = useMemo(
+    () =>
+      ENTRY_TYPE_VALUES.filter(
+        (type) => type !== ENTRY_TYPES.VOCABULARY || (byType[type] ?? 0) > 0,
+      ),
+    [byType],
+  )
   const byStatus = useMemo(() => countBy(entries, 'status'), [entries])
   // `useEntries` already emits newest first.
   const latest = entries.slice(0, LATEST_COUNT)
@@ -39,10 +48,10 @@ function Dashboard() {
         }
       />
 
-      {isLoading && <p className="text-sm text-bbc-muted">Loading…</p>}
+      {isLoading && <p className="text-sm text-muted">Loading…</p>}
 
       {error && (
-        <p role="alert" className="text-sm font-medium text-bbc-red">
+        <p role="alert" className="text-sm font-medium text-flare">
           Your library could not be loaded: {error.message}
         </p>
       )}
@@ -63,15 +72,15 @@ function Dashboard() {
           <div className="grid gap-4 sm:grid-cols-2">
             <Card title="By category" description="What you are learning.">
               <ul className="grid gap-2">
-                {ENTRY_TYPE_VALUES.map((type) => (
+                {typeRows.map((type) => (
                   <li
                     key={type}
                     className="flex items-center justify-between text-sm"
                   >
-                    <span className="font-medium text-bbc-black">
+                    <span className="font-bold text-ink">
                       {ENTRY_TYPE_LABELS[type]}
                     </span>
-                    <span className="font-extrabold text-bbc-black">
+                    <span className="font-black text-ink">
                       {byType[type] ?? 0}
                     </span>
                   </li>
@@ -87,7 +96,7 @@ function Dashboard() {
                     className="flex items-center justify-between text-sm"
                   >
                     <StatusBadge status={status} />
-                    <span className="font-extrabold text-bbc-black">
+                    <span className="font-black text-ink">
                       {byStatus[status] ?? 0}
                     </span>
                   </li>
@@ -109,20 +118,20 @@ function Dashboard() {
               </Button>
             }
           >
-                            <ul className="divide-y divide-bbc-border">
+            <ul className="divide-y divide-ink/10">
               {latest.map((entry) => (
                 <li
                   key={entry.id}
                   className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 first:pt-0 last:pb-0"
                 >
-                  <span className="min-w-0 flex-1 truncate text-sm font-bold text-bbc-black">
+                  <span className="min-w-0 flex-1 truncate text-sm font-bold text-ink">
                     {entry.term}
                   </span>
-                  <span className="text-[10px] font-bold tracking-wide text-bbc-red uppercase">
+                  <span className="rounded-full border border-ink/25 px-2 py-0.5 text-[10px] font-bold tracking-wide text-muted uppercase">
                     {ENTRY_TYPE_LABELS[entry.type] ?? entry.type}
                   </span>
                   <StatusBadge status={entry.status} />
-                  <span className="text-xs text-bbc-muted">
+                  <span className="text-xs text-muted">
                     {formatStoredDate(entry.createdAt)}
                   </span>
                 </li>
